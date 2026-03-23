@@ -1,0 +1,87 @@
+:root {
+  color-scheme: dark;
+  --bg: #081120;
+  --panel: #111b2e;
+  --panel-border: #22304d;
+  --text: #e7edf7;
+  --muted: #a7b4ca;
+  --accent: #67e8f9;
+  --danger: #fca5a5;
+  --success: #86efac;
+}
+
+* { box-sizing: border-box; }
+body {
+  margin: 0;
+  font-family: Inter, Arial, sans-serif;
+  background: radial-gradient(circle at top, #13203a, var(--bg) 50%);
+  color: var(--text);
+}
+.layout {
+  max-width: 960px;
+  margin: 0 auto;
+  padding: 48px 20px 72px;
+}
+.hero { margin-bottom: 24px; }
+.eyebrow {
+  text-transform: uppercase;
+  letter-spacing: 0.14em;
+  color: var(--accent);
+  font-size: 0.8rem;
+}
+.lede, .response p, label { color: var(--muted); }
+.panel {
+  border: 1px solid var(--panel-border);
+  background: rgba(17, 27, 46, 0.92);
+  border-radius: 20px;
+  padding: 24px;
+  box-shadow: 0 12px 48px rgba(0, 0, 0, 0.35);
+}
+.assistant-form, .response { display: grid; gap: 16px; }
+.grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 16px;
+}
+textarea, select, input, button {
+  width: 100%;
+  border-radius: 14px;
+  border: 1px solid var(--panel-border);
+  padding: 14px;
+  font: inherit;
+}
+textarea, select, input {
+  background: #0b1424;
+  color: var(--text);
+  margin-top: 8px;
+}
+button {
+  cursor: pointer;
+  background: linear-gradient(135deg, #0891b2, #2563eb);
+  color: white;
+  font-weight: 700;
+}
+button:hover { filter: brightness(1.08); }
+.response {
+  margin-top: 24px;
+  padding-top: 24px;
+  border-top: 1px solid var(--panel-border);
+}
+.hidden { display: none; }
+.badges {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+.badge {
+  display: inline-flex;
+  align-items: center;
+  border-radius: 999px;
+  padding: 6px 10px;
+  font-size: 0.85rem;
+  border: 1px solid var(--panel-border);
+}
+.badge.severity-critical, .badge.severity-high { color: var(--danger); }
+.badge.severity-medium { color: #fde68a; }
+.badge.severity-low { color: var(--success); }
+ul { padding-left: 20px; margin: 8px 0 0; }

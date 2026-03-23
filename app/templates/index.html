@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>{{ app_name }}</title>
+    <link rel="stylesheet" href="/static/styles.css" />
+  </head>
+  <body>
+    <main class="layout">
+      <section class="hero">
+        <p class="eyebrow">Production-ready incident copilot</p>
+        <h1>{{ app_name }}</h1>
+        <p class="lede">
+          Triage incidents faster with runbook-backed recommendations, severity estimation,
+          escalation guidance, and a lightweight UI built for support teams.
+        </p>
+      </section>
+
+      <section class="panel">
+        <form id="assistant-form" class="assistant-form">
+          <label>
+            Incident details
+            <textarea id="message" name="message" rows="6" placeholder="Example: Enterprise customer reports login failures with OAuth tokens returning 401 after the latest deploy." required></textarea>
+          </label>
+
+          <div class="grid">
+            <label>
+              Customer tier
+              <select id="customer_tier" name="customer_tier">
+                <option value="standard">Standard</option>
+                <option value="business">Business</option>
+                <option value="enterprise">Enterprise</option>
+              </select>
+            </label>
+
+            <label>
+              Product area
+              <input id="product_area" name="product_area" type="text" placeholder="identity, billing, api" />
+            </label>
+          </div>
+
+          <button type="submit">Analyze incident</button>
+        </form>
+
+        <article id="response" class="response hidden" aria-live="polite"></article>
+      </section>
+    </main>
+
+    <script src="/static/app.js"></script>
+  </body>
+</html>

@@ -1,0 +1,46 @@
+{
+  "runbooks": [
+    {
+      "id": "auth-login-failures",
+      "title": "Authentication outage triage",
+      "systems": ["identity-service", "session-store", "edge-gateway"],
+      "keywords": ["login", "signin", "authentication", "401", "token", "oauth"],
+      "severity": "high",
+      "escalation_target": "Identity platform on-call",
+      "summary_template": "This looks like an authentication incident. Prioritize identity-service health, token issuance, and gateway auth errors for the {customer_tier} customer tier.",
+      "actions": [
+        "Check auth success rate, token issuance latency, and 401/403 spikes in the last 30 minutes.",
+        "Validate secret rotation, OAuth provider health, and recent auth-related deployments.",
+        "If multiple tenants are impacted, fail over to backup identity provider or rollback the latest release."
+      ]
+    },
+    {
+      "id": "billing-webhook-delay",
+      "title": "Billing webhook delivery delay",
+      "systems": ["billing-api", "event-bus", "worker-queue"],
+      "keywords": ["billing", "invoice", "payment", "webhook", "stripe", "retry"],
+      "severity": "medium",
+      "escalation_target": "Billing integrations team",
+      "summary_template": "The incident matches delayed billing webhook processing. Verify queue depth, worker retries, and provider callback errors before customer-visible SLAs are breached.",
+      "actions": [
+        "Inspect webhook queue depth, worker concurrency, and dead-letter backlog.",
+        "Confirm payment provider status and replay failed events for affected accounts.",
+        "Communicate ETA and mitigation to support if invoice creation is delayed more than one billing cycle."
+      ]
+    },
+    {
+      "id": "api-latency-spike",
+      "title": "API latency spike investigation",
+      "systems": ["public-api", "database", "cache"],
+      "keywords": ["latency", "timeout", "slow", "500", "api", "degraded"],
+      "severity": "critical",
+      "escalation_target": "Core platform incident commander",
+      "summary_template": "This resembles a platform performance incident. Focus on API saturation, database pressure, and cache hit-rate regression to protect customer-facing availability.",
+      "actions": [
+        "Check p95/p99 latency, error rate, CPU saturation, and database connection pool exhaustion.",
+        "Throttle abusive traffic, enable cached fallbacks, or shift read traffic to replicas if available.",
+        "Open an incident channel immediately and assign an incident commander if SLO burn is accelerating."
+      ]
+    }
+  ]
+}
